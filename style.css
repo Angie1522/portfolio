@@ -1,0 +1,369 @@
+
+/* =================================
+   1. CONFIGURACIÓN GENERAL
+   ================================= */
+
+:root {
+    --background: #0c0b12; /* Color de fondo principal de la página. */
+    --surface: #15131f; /* Color para superficies o bloques destacados. */
+    --text: #f2edf9; /* Color del texto principal. */
+    --muted: #aaa2ba; /* Color secundario para textos menos destacados. */
+    --purple: #b58aff; /* Color de acento morado. */
+    --cyan: #8ceee0; /* Color de acento cian. */
+    --border: rgba(181, 138, 255, 0.2); /* Borde morado con transparencia. */
+}
+
+/* Aplica el mismo reinicio básico de márgenes a todos los elementos. */
+* {
+    margin: 0; /* Quita los márgenes predeterminados del navegador. */
+    padding: 0; /* Quita los rellenos predeterminados del navegador. */
+    box-sizing: border-box; /* Incluye borde y relleno dentro del tamaño declarado. */
+}
+
+/* Hace que los desplazamientos a enlaces internos sean suaves. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Define los estilos base que hereda el contenido de la página. */
+body {
+    background: var(--background); /* Usa el color principal definido en :root. */
+    color: var(--text); /* Establece el color predeterminado del texto. */
+    font-family: "Segoe UI", sans-serif; /* Prioriza Segoe UI y deja una fuente genérica de respaldo. */
+    line-height: 1.7; /* Añade espacio vertical legible entre líneas. */
+}
+
+/* =================================
+   2. CABECERA Y NAVEGACIÓN
+   ================================= */
+
+header {
+    display: flex; /* Coloca el logotipo y la navegación en una fila flexible. */
+    justify-content: space-between; /* Separa ambos extremos de la cabecera. */
+    align-items: center; /* Alinea verticalmente el logotipo y la navegación. */
+    padding: 24px 8%; /* Añade espacio interior vertical y lateral. */
+    border-bottom: 1px solid var(--border); /* Dibuja una línea sutil bajo la cabecera. */
+}
+
+.logo {
+    color: var(--text); /* Mantiene el logotipo en el color principal del texto. */
+    font-size: 1.8rem; /* Aumenta el tamaño de las iniciales. */
+    font-weight: 800; /* Hace que las iniciales se vean gruesas. */
+    text-decoration: none; /* Quita el subrayado propio de los enlaces. */
+    letter-spacing: -2px; /* Acerca ligeramente las letras del logotipo. */
+}
+
+/* Resalta en cian el punto del logotipo y el punto decorativo de los títulos. */
+.logo span,
+h2 span {
+    color: var(--cyan);
+}
+
+nav {
+    display: flex; /* Alinea los enlaces de navegación en una fila. */
+    gap: 28px; /* Separa los enlaces entre sí. */
+}
+
+nav a {
+    color: var(--muted); /* Da a los enlaces un tono secundario. */
+    text-decoration: none; /* Quita el subrayado de los enlaces. */
+    font-size: 0.9rem; /* Reduce un poco el texto de navegación. */
+    transition: color 0.3s ease; /* Suaviza el cambio de color al interactuar. */
+}
+
+/* Cambia el color del enlace cuando el puntero está encima. */
+nav a:hover {
+    color: var(--cyan);
+}
+
+/* =================================
+   3. PRESENTACIÓN PRINCIPAL
+   ================================= */
+
+.hero {
+    min-height: 75vh; /* Hace que la presentación ocupe al menos el 75% de la ventana. */
+    padding: 120px 12%; /* Separa el contenido de los bordes de la sección. */
+    display: flex; /* Activa el diseño flexible para ordenar el contenido. */
+    flex-direction: column; /* Apila los textos y el botón verticalmente. */
+    justify-content: center; /* Centra el contenido en el eje vertical. */
+    align-items: flex-start; /* Alinea el contenido al inicio, a la izquierda. */
+    position: relative; /* Permite posicionar elementos decorativos dentro de esta sección. */
+    overflow: hidden; /* Recorta los adornos que sobresalgan de la sección. */
+    /* Crea un resplandor morado suave en la parte superior derecha. */
+    background:
+        radial-gradient(
+            ellipse at 85% 30%,
+            rgba(126, 72, 180, 0.16),
+            transparent 45%
+        );
+}
+
+.eyebrow {
+    color: var(--cyan); /* Distingue el texto introductorio con el color de acento. */
+    font-size: 0.78rem; /* Mantiene este texto auxiliar pequeño. */
+    letter-spacing: 3px; /* Separa las letras para darle aspecto de etiqueta. */
+    margin-bottom: 24px; /* Separa la etiqueta del título principal. */
+}
+
+h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem); /* Ajusta el tamaño al ancho sin salir de estos límites. */
+    line-height: 1.12; /* Mantiene compacto el espacio entre líneas del título. */
+    letter-spacing: -3px; /* Acerca ligeramente las letras del título. */
+    max-width: 850px; /* Evita que el título se extienda demasiado en pantallas anchas. */
+}
+
+h1 span {
+    /* Resalta la frase envuelta en span dentro del título. */
+    color: var(--purple);
+}
+
+.intro {
+    max-width: 580px; /* Limita el ancho para facilitar la lectura del párrafo. */
+    margin: 28px 0 34px; /* Añade espacio antes y después del texto introductorio. */
+    color: var(--muted); /* Usa el color secundario para el texto descriptivo. */
+    font-size: 1.1rem; /* Hace el resumen algo más grande que el texto normal. */
+}
+
+.button {
+    display: inline-block; /* Permite aplicar dimensiones y espacio sin ocupar toda la fila. */
+    padding: 13px 23px; /* Añade espacio interior alrededor del texto del botón. */
+    border: 1px solid var(--purple); /* Dibuja un contorno morado. */
+    border-radius: 5px; /* Redondea ligeramente las esquinas. */
+    color: var(--text); /* Mantiene legible el texto del botón. */
+    text-decoration: none; /* Quita el subrayado porque el enlace tiene aspecto de botón. */
+    transition: all 0.3s ease; /* Suaviza los cambios del estado interactivo. */
+}
+
+/* Da respuesta visual al botón cuando el puntero está encima. */
+.button:hover {
+    background: var(--purple); /* Rellena el botón con el color de acento. */
+    color: var(--background); /* Oscurece el texto para contrastar con el relleno. */
+    box-shadow: 0 0 24px rgba(181, 138, 255, 0.25); /* Añade un resplandor tenue. */
+    transform: translateY(-2px); /* Eleva el botón unos píxeles. */
+}
+
+/* =================================
+   4. SECCIONES
+   ================================= */
+
+section:not(.hero) {
+    padding: 85px 12%; /* Añade espacio interior a todas las secciones salvo la presentación. */
+    border-top: 1px solid var(--border); /* Separa visualmente cada sección con una línea. */
+}
+
+h2 {
+    font-size: 2rem; /* Define el tamaño de los títulos de sección. */
+    margin-bottom: 20px; /* Separa el título del contenido que viene debajo. */
+    letter-spacing: -1px; /* Acerca ligeramente las letras del encabezado. */
+}
+
+/* Limita el ancho y suaviza el color de los párrafos de las secciones. */
+section:not(.hero) p {
+    max-width: 680px;
+    color: var(--muted);
+}
+
+#contacto a {
+    display: inline-block; /* Permite controlar el espacio alrededor del enlace. */
+    margin-top: 20px; /* Separa el enlace del texto de contacto. */
+    color: var(--cyan); /* Destaca el enlace con el color cian. */
+    text-decoration: none; /* Oculta el subrayado en el estado normal. */
+}
+
+/* Subraya el enlace de contacto al pasar el puntero por encima. */
+#contacto a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   5. PIE DE PÁGINA
+   ================================= */
+
+footer {
+    padding: 25px 8%; /* Da espacio alrededor del texto del pie de página. */
+    border-top: 1px solid var(--border); /* Marca el comienzo del pie de página. */
+    color: var(--muted); /* Muestra la autoría con un tono secundario. */
+    font-size: 0.85rem; /* Usa un tamaño discreto para el texto del pie. */
+    text-align: center; /* Centra el texto horizontalmente. */
+}
+
+/* =================================
+   6. ADAPTACIÓN A MÓVILES
+   ================================= */
+
+@media (max-width: 600px) {
+    /* Ajusta la cabecera para que sus elementos quepan en pantallas estrechas. */
+    header {
+        padding: 20px 6%; /* Reduce los márgenes laterales en móviles. */
+        flex-wrap: wrap; /* Permite que la navegación baje a otra línea si hace falta. */
+        gap: 16px; /* Mantiene separación cuando los elementos ocupan varias líneas. */
+    }
+
+    nav {
+        gap: 16px; /* Reduce el espacio entre enlaces para aprovechar el ancho. */
+        flex-wrap: wrap; /* Deja que los enlaces pasen a otra línea si no caben. */
+    }
+
+    .hero {
+        min-height: 65vh; /* Reduce la altura mínima de la presentación en móviles. */
+        padding: 85px 7%; /* Reduce el espacio interior para pantallas pequeñas. */
+    }
+
+    h1 {
+        /* Reduce el ajuste entre letras para que el título se adapte mejor al móvil. */
+        letter-spacing: -1.5px;
+    }
+
+    section:not(.hero) {
+        /* Reduce el relleno lateral y vertical de las secciones en móviles. */
+        padding: 65px 7%;
+    }
+}
+
+/* =================================
+   7. IDENTIDAD VISUAL Y PROYECTOS
+   ================================= */
+
+.about {
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at 100% 50%,
+            rgba(181, 138, 255, 0.07),
+            transparent 50%
+        );
+}
+
+.about h2 span {
+    color: var(--purple);
+}
+
+.about > p:last-child {
+    margin-top: 24px;
+    max-width: 720px;
+}
+
+/* Introducción de proyectos */
+
+.section-intro {
+    margin-bottom: 35px;
+}
+
+/* Rejilla de tarjetas */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+/* Tarjetas */
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px;
+    min-height: 300px;
+    background: linear-gradient(
+        145deg,
+        rgba(27, 23, 42, 0.95),
+        rgba(16, 15, 25, 0.95)
+    );
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(140, 238, 224, 0.6);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.project-number {
+    color: var(--cyan) !important;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.project-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.project-card > p:not(.project-number) {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+}
+
+/* Etiquetas de tecnologías */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.tags span {
+    padding: 4px 9px;
+    color: var(--purple);
+    background: rgba(181, 138, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.75rem;
+}
+
+/* Estado de los proyectos */
+
+.project-status {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+/* Contacto */
+
+.contact {
+    background:
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(140, 238, 224, 0.06),
+            transparent 50%
+        );
+}
+
+.contact h2 {
+    margin-bottom: 24px;
+}
+
+.contact > a {
+    display: inline-block;
+    margin-top: 28px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--cyan);
+}
+
+/* Adaptación a tablet y móvil */
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: 260px;
+    }
+}

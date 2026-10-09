@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Define la codificación y adapta el diseño al ancho de cada dispositivo. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Descripción breve que pueden mostrar los buscadores al presentar la página. -->
+    <meta name="description" content="Portfolio de Angie Casado, desarrolladora de software en formación.">
+    <!-- Texto que aparece en la pestaña del navegador. -->
+    <title>Angie Casado | Developer Portfolio</title>
+    <!-- Carga los estilos definidos en el archivo CSS externo. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabecera con el logotipo y los enlaces para navegar por las secciones. -->
+    <header>
+        <!-- El enlace con # vuelve al inicio de la página. -->
+        <a href="#" class="logo">AC<span>.</span></a>
+
+        <!-- Cada enlace apunta al id de una sección más abajo en el documento. -->
+        <nav>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Presentación principal: título, resumen y acceso directo a los proyectos. -->
+        <section class="hero">
+            <p class="eyebrow">DESARROLLO DE SOFTWARE · EN FORMACIÓN</p>
+
+            <h1>Hola, soy Angie.<br>
+                <span>Construyo ideas</span> con código.
+            </h1>
+
+            <p class="intro">
+                Explorando el desarrollo de software, resolviendo problemas
+                y convirtiendo ideas en proyectos reales.
+            </p>
+
+            <a href="#proyectos" class="button">Explorar mis proyectos ↗</a>
+        </section>
+
+        <!-- Sección de presentación personal; su id permite enlazarla desde la navegación. -->
+      
+        <section id="sobre-mi" class="about">
+            <p class="eyebrow">01 / SOBRE MÍ</p>
+            <h2>Curiosa por naturaleza.<br>
+                <span>Desarrolladora por elección.</span>
+            </h2>
+            <p>
+                Estoy formándome en desarrollo de software y construyendo
+                mi camino entre Java, bases de datos y desarrollo web.
+                Me interesa entender cómo funcionan las cosas, resolver
+                problemas y transformar ideas en proyectos útiles.
+            </p>
+        </section>
+
+        <section id="proyectos" class="projects">
+            <p class="eyebrow">02 / LO QUE ESTOY CONSTRUYENDO</p>
+            <h2>Proyectos<span>.</span></h2>
+            <p class="section-intro">
+                Cada proyecto es una oportunidad para aprender algo nuevo.
+            </p>
+
+            <div class="project-grid">
+                <article class="project-card">
+                    <p class="project-number">PROJECT_001</p>
+                    <h3>Mi portfolio</h3>
+                    <p>
+                        Mi espacio personal en la web, creado desde cero
+                        con HTML y CSS mientras aprendo desarrollo web y Git.
+                    </p>
+                    <div class="tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Git</span>
+                    </div>
+                    <span class="project-status">En desarrollo</span>
+                </article>
+
+                <article class="project-card">
+                    <p class="project-number">PROJECT_002</p>
+                    <h3>Java & lógica</h3>
+                    <p>
+                        Ejercicios y pequeños proyectos para practicar
+                        programación, lógica y resolución de problemas.
+                    </p>
+                    <div class="tags">
+                        <span>Java</span>
+                        <span>NetBeans</span>
+                    </div>
+                    <span class="project-status">En aprendizaje</span>
+                </article>
+
+                <article class="project-card">
+                    <p class="project-number">PROJECT_003</p>
+                    <h3>Bases de datos</h3>
+                    <p>
+                        Prácticas de modelado, consultas SQL y gestión
+                        de datos realizadas durante mi formación.
+                    </p>
+                    <div class="tags">
+                        <span>SQL</span>
+                        <span>MySQL</span>
+                    </div>
+                    <span class="project-status">En aprendizaje</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact">
+            <p class="eyebrow">03 / CONTACTO</p>
+            <h2>Las buenas ideas<br>
+                empiezan con una conversación<span>.</span>
+            </h2>
+            <p>
+                Estoy abierta a oportunidades de prácticas, colaboración
+                y aprendizaje en desarrollo de software.
+            </p>
+            <a href="https://github.com/Angie1522"
+               target="_blank"
+               rel="noopener noreferrer">
+                Explora mi GitHub ↗
+            </a>
+        </section>
+    </main>
+
+    <!-- Pie de página con la autoría y el año de publicación. -->
+    <footer>
+        <p>Diseñado y construido por Angie Casado · 2026</p>
+    </footer>
+
+</body>
+</html>
