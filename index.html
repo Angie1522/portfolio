@@ -15,17 +15,43 @@
 <body>
 
     <!-- Cabecera con el logotipo y los enlaces para navegar por las secciones. -->
-    <header>
-        <!-- El enlace con # vuelve al inicio de la página. -->
-        <a href="#" class="logo">AC<span>.</span></a>
+    
+<header>
+    <a href="#" class="logo">AC<span>.</span></a>
 
-        <!-- Cada enlace apunta al id de una sección más abajo en el documento. -->
+    <div class="header-right">
         <nav>
             <a href="#sobre-mi">Sobre mí</a>
             <a href="#proyectos">Proyectos</a>
             <a href="#contacto">Contacto</a>
         </nav>
-    </header>
+
+        <div class="language-selector">
+            <button
+                class="language-button"
+                id="language-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="language-menu"
+                aria-label="Cambiar idioma"
+            >
+                <span id="current-flag">🇪🇸</span>
+                <span id="current-language">ES</span>
+                <span class="language-arrow">⌄</span>
+            </button>
+
+            <div class="language-menu" id="language-menu" hidden>
+                <button type="button" data-language="es">
+                    🇪🇸 Español
+                </button>
+
+                <button type="button" data-language="en">
+                    🇬🇧 English
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
 
     <main>
         <!-- Presentación principal: título, resumen y acceso directo a los proyectos. -->
@@ -134,5 +160,6 @@
         <p>Diseñado y construido por Angie Casado · 2026</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
