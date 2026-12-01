@@ -224,7 +224,6 @@ footer {
    7. IDENTIDAD VISUAL Y PROYECTOS
    ================================= */
 
-```css
 .about {
     position: relative;
     background:
@@ -263,7 +262,6 @@ footer {
 
 /* Tarjetas */
 
-```css
 .project-card {
     display: flex;
     flex-direction: column;
@@ -312,6 +310,11 @@ footer {
     color: var(--muted);
     font-size: 0.78rem;
 }
+.project-card a {
+    margin-top: auto;
+    color: var(--cyan);
+    text-decoration: none;
+}
 
 /* Contacto */
 
@@ -330,7 +333,7 @@ footer {
         #0c0b12;
 }
 
-/*.contact h2 {
+.contact h2 {
     margin-bottom: 24px;
 }
 
@@ -340,7 +343,7 @@ footer {
     padding-bottom: 4px;
     border-bottom: 1px solid var(--cyan);
 }
-*/
+
 /* Adaptación a tablet y móvil */
 
 @media (max-width: 900px) {
